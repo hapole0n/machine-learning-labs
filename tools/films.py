@@ -154,7 +154,7 @@ def banner() -> None:
         ):
             s.icon(icon, c.x + 11, c.b - 46 + 21 * k, 16)
             s.text(c.x + 34, c.b - 44 + 21 * k, line, "ui")
-        state = [f"epoch {epoch:4.1f} of {net.epochs}", "415 test pictures, colour: the true digit"]
+        state = [f"epoch {epoch:4.1f} of {net.epochs}", f"{len(test)} test pictures, colour: the true digit"]
         c = s.window(262, 6, w + 12, h + 48, "network.exe, two neurons draw a map", "photos", status=state)
         s.foto(Box(c.x + 2, c.y + 1, w, h), ground)
         c = s.window(610, 24, 222, 216, "test.log", "scope", status=[f"{right} of {len(test)} right"])
@@ -207,7 +207,7 @@ def lab2() -> None:
     spread = X.std(axis=0)
     one = 65
     rest = np.delete(np.arange(len(y)), one)
-    blend = np.r_[np.zeros(8), np.linspace(0, 1, 34) ** 1.5, np.ones(16)]
+    blend = np.r_[np.zeros(8), 1 - np.linspace(1, 0, 34) ** 2, np.ones(16)]
 
     def frame(t):
         def draw(fig):
@@ -230,7 +230,7 @@ def lab2() -> None:
             ring = X[one] + distance[near[-1]] * np.column_stack([np.cos(angle), np.sin(angle)]) / weight
             a.plot(*ring.T, color="black", lw=0.9, ls="--", zorder=4)
             a.plot(*X[one], "*", color=THREE[y[one]], mec="black", mew=0.7, ms=11, zorder=5)
-            small(a, "The circle of the five nearest bottles", "alcohol, %", "proline, mg/l")
+            small(a, "How far the five nearest bottles reach", "alcohol, %", "proline, mg/l")
             share = (weight**2 * spread**2) / np.sum(weight**2 * spread**2) * 100
             b.barh(["proline", "alcohol"], share[::-1], color=[NAVY, "#c47622"])
             b.set_xlim(0, 100)
@@ -281,7 +281,7 @@ def lab3() -> None:
             curve = curves[k] if t == 1 else (1 - t) * curves[k - 1] + t * curves[k]
             left.plot(grid, curve, color=RED, lw=1.8, zorder=3)
             left.set(xlim=(0.8, 7), ylim=(-0.6, 3.2))
-            left.legend(fontsize=7, loc="upper left")
+            left.legend(fontsize=7, loc="lower right")
             small(left, f"Polynomial of degree {k + 1}", "length of the petal, cm", "width, cm")
             n = np.arange(1, k + 2)
             right.plot(n, error[: k + 1], "o-", color=RED, ms=4, label="error on the others, cm")
@@ -349,7 +349,9 @@ def lab4() -> None:
 def lab5() -> None:
     """A tree grows question by question: the areas on the left, the tree on the right."""
     d = data.iris(petals=True)
-    a, b = next(iter(validation.stratified_folds(d.y, 5, np.random.default_rng(3))))
+    folds = validation.repeated_folds(d.y, 5, 20)
+    scores = validation.score_folds(Tree, d.X, d.y, folds)
+    a, b = folds[int(np.flatnonzero(scores == np.median(scores))[0])]  # a usual fold, neither the best nor the worst
     X, y = d.X[a], d.y[a]
     tree = Tree().fit(X, y)
     inner = sorted((n for n in tree.nodes() if not n.leaf), key=lambda n: -n.gain * n.counts.sum())
@@ -445,6 +447,7 @@ def lab5() -> None:
             f"{plan[i][0]} questions",
             f"training {results[plan[i][0]][0]} of 120",
             f"30 other flowers: {results[plan[i][0]][1]} right",
+            f"full trees in 100 folds: {scores.mean() * 100:.1f}% on average",
         ],
         [100] * (len(plan) - 1) + [2500],
         h=330,
