@@ -6,6 +6,7 @@ from sklearn import metrics as sk
 from statsmodels.stats.proportion import proportion_confint
 
 from mllabs import data, metrics, validation
+from mllabs.experiments import Pipeline
 from mllabs.neighbours import Neighbours
 from mllabs.series import last_year_again, rolling_errors
 
@@ -86,3 +87,10 @@ def test_forecast_sees_only_the_past():
 
     assert np.allclose(rolling_errors(x, forecast, 36, 6), 0)
     assert lengths == [36, 42, 48]
+
+
+def test_pipeline_scales_with_the_training_part_only():
+    X = np.array([[0.0], [2.0], [100.0]])
+    model = Pipeline(Neighbours(1)).fit(X[:2], np.array([0, 1]))
+    assert model.scaler.mean.tolist() == [1.0] and model.scaler.scale.tolist() == [1.0]
+    assert model.predict(X).tolist() == [0, 1, 1]

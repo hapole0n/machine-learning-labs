@@ -159,7 +159,7 @@ jakości są w [wydaniu](https://github.com/hapole0n/machine-learning-labs/relea
 src/mllabs   prepare, linear, logistic, tree, neighbours, svm, cluster, series, network: algorytmy
              metrics, validation: sposób mierzenia
              experiments, cli: każda liczba z tej strony
-tests/       80 testów: względem scikit-learn, scipy i statsmodels, podziały, przedziały, liczby z tej strony
+tests/       81 testów: względem scikit-learn, scipy i statsmodels, podziały, przedziały, liczby z tej strony
 coursework/  moje odpowiedzi z laboratoriów od 2 do 7
 tools/       filmy i wykresy
 results.json wszystkie liczby i wersje bibliotek

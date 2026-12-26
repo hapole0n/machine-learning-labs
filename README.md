@@ -159,7 +159,7 @@ print(validation.score_folds(Tree, d.X, d.y, validation.repeated_folds(d.y, 5, 2
 src/mllabs   prepare, linear, logistic, tree, neighbours, svm, cluster, series, network: the algorithms
              metrics, validation: how results are measured
              experiments, cli: every number of this page
-tests/       80 tests: against scikit-learn, scipy and statsmodels, folds, intervals, numbers of this page
+tests/       81 tests: against scikit-learn, scipy and statsmodels, folds, intervals, numbers of this page
 coursework/  my answers from labs 2 to 7 (Polish)
 tools/       films and charts
 results.json all numbers with the versions of the libraries

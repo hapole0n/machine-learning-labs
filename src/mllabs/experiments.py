@@ -390,7 +390,7 @@ def candidates(scale: bool) -> dict[str, dict[str, Callable]]:
 
 
 def models() -> dict:
-    """All classifiers on four data sets. Settings are chosen inside the training part of every fold."""
+    """All classifiers on iris, wine and breast cancer. Settings are chosen inside the training part of every fold."""
     out = {}
     for load in (data.iris, data.wine, data.cancer):
         d = load()
