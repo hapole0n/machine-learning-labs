@@ -191,10 +191,11 @@ def test_autocorrelation_like_statsmodels():
     assert durbin_watson(x) == pytest.approx(sm.stats.durbin_watson(x))
 
 
-def test_backpropagation_against_differences():
+@pytest.mark.parametrize("map_layer", [False, True])
+def test_backpropagation_against_differences(map_layer):
     rng = np.random.default_rng(0)
     X, target = rng.normal(size=(12, 5)), np.eye(3)[rng.integers(3, size=12)]
-    net = Network((6, 4), decay=0.01)
+    net = Network((6, 4), decay=0.01, map_layer=map_layer)
     net.start(5, 3, rng)
     _, dW, db = net.loss_and_gradient(X, target)
     for weights, gradients in ((net.W, dW), (net.b, db)):

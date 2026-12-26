@@ -12,7 +12,10 @@ from .logistic import softmax
 
 
 class Network:
-    """Layers with tanh, softmax at the end, trained with Adam on small batches. Input columns are used as they are."""
+    """Layers with tanh, softmax at the end, trained with Adam on small batches. Input columns are used as they are.
+
+    map_layer=True leaves the last hidden layer without tanh. With two neurons its output is a flat map of the data.
+    """
 
     def __init__(
         self,
@@ -22,9 +25,10 @@ class Network:
         decay: float = 1e-3,
         batch: int = 32,
         seed: int = 0,
+        map_layer: bool = False,
     ):
         self.hidden, self.epochs, self.rate, self.decay = tuple(hidden), epochs, rate, decay
-        self.batch, self.seed = batch, seed
+        self.batch, self.seed, self.map_layer = batch, seed, map_layer
 
     def start(self, inputs: int, classes: int, rng: np.random.Generator) -> None:
         sizes = (inputs, *self.hidden, classes)
@@ -36,8 +40,12 @@ class Network:
         out = [np.asarray(X, float)]
         for i, (W, b) in enumerate(zip(self.W, self.b, strict=True)):
             z = out[-1] @ W + b
-            out.append(np.tanh(z) if i < len(self.W) - 1 else z)
+            out.append(np.tanh(z) if self._bends(i) else z)
         return out
+
+    def _bends(self, i: int) -> bool:
+        """Does layer number i end with tanh? The scores of the classes and a map layer do not."""
+        return i < len(self.W) - (2 if self.map_layer else 1)
 
     def loss_and_gradient(self, X: np.ndarray, target: np.ndarray) -> tuple[float, list[np.ndarray], list[np.ndarray]]:
         """Mean log loss plus decay / 2 * |W|2, and its derivatives from backpropagation."""
@@ -51,11 +59,11 @@ class Network:
             dW.insert(0, out[i].T @ error + self.decay * self.W[i])
             db.insert(0, error.sum(axis=0))
             if i:
-                error = error @ self.W[i].T * (1 - out[i] ** 2)
+                error = error @ self.W[i].T * ((1 - out[i] ** 2) if self._bends(i - 1) else 1)
         return float(loss), dW, db
 
     def fit(self, X: np.ndarray, y: np.ndarray, watch: Callable[[int, Network], None] | None = None) -> Self:
-        """watch(epoch, network) is called before the first epoch and after each one, for films and curves."""
+        """watch(step, network) is called at the start and after every batch, for films and curves."""
         rng = np.random.default_rng(self.seed)
         self.classes, codes = np.unique(y, return_inverse=True)
         target = np.eye(len(self.classes))[codes]
@@ -65,7 +73,7 @@ class Network:
         step = 0
         if watch:
             watch(0, self)
-        for epoch in range(1, self.epochs + 1):
+        for _ in range(self.epochs):
             order = rng.permutation(len(X))
             for k in range(0, len(X), self.batch):
                 rows = order[k : k + self.batch]
@@ -75,8 +83,8 @@ class Network:
                     a += 0.1 * (g - a)
                     c += 0.001 * (g**2 - c)
                     w -= self.rate * (a / (1 - 0.9**step)) / (np.sqrt(c / (1 - 0.999**step)) + 1e-8)
-            if watch:
-                watch(epoch, self)
+                if watch:
+                    watch(step, self)
         return self
 
     def probabilities(self, X: np.ndarray) -> np.ndarray:
