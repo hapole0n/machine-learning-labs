@@ -50,8 +50,9 @@ class Majority:
         return np.full(len(X), self.answer)
 
 
-def _pack(scores: np.ndarray, interval: tuple[float, float]) -> dict:
-    return {"mean": float(np.mean(scores)), "low": interval[0], "high": interval[1], "folds": len(scores)}
+def _pack(scores: np.ndarray, interval: tuple[float, float], top: float = 1.0) -> dict:
+    """Mean and interval. An accuracy cannot be larger than one, errors get top=inf."""
+    return {"mean": float(np.mean(scores)), "low": interval[0], "high": min(interval[1], top), "folds": len(scores)}
 
 
 def lab2() -> dict:
@@ -139,7 +140,7 @@ def lab4(draws: int = 200) -> dict:
             scaler = Standardise().fit(d.X[a]) if "without" not in name else None
             X, T = (scaler.transform(d.X[a]), scaler.transform(d.X[b])) if scaler else (d.X[a], d.X[b])
             s.append(metrics.rmse(d.y[b], model(X, d.y[a], T)))
-        errors[name] = _pack(np.array(s), validation.corrected_interval(s, 0.2))
+        errors[name] = _pack(np.array(s), validation.corrected_interval(s, 0.2), top=np.inf)
     return {
         "data": "diabetes, 442 patients, ten measurements",
         "folds": "5 folds, 20 times",
