@@ -380,11 +380,11 @@ def candidates(scale: bool) -> dict[str, dict[str, Callable]]:
         return lambda: Pipeline(make(), scale)
 
     return {
-        "always the largest class": {"": Majority},
+        "always the largest class": {"fixed": Majority},
         "tree": {f"depth {k}": wrap(partial(Tree, k)) for k in (2, 4, 8, None)},
         "nearest neighbours": {f"K = {k}": wrap(partial(Neighbours, k)) for k in (15, 9, 5, 3, 1)},
         "logistic regression": {f"C = {c}": wrap(partial(Logistic, c)) for c in (0.01, 0.1, 1.0, 10.0)},
-        "neural network, 32 neurons": {"": wrap(partial(Network, (32,), 60))},
+        "neural network, 32 neurons": {"fixed": wrap(partial(Network, (32,), 60))},
         "SVM rbf": {f"C = {c}": wrap(partial(SVM, c)) for c in (0.1, 1.0, 10.0, 100.0)},
     }
 
@@ -434,6 +434,33 @@ def writers() -> dict:
     }
 
 
+def film_network(seed: int = 4) -> Network:
+    """The network of the first film: two neurons in the last hidden layer. The seed was chosen for a readable map."""
+    return Network((64, 32, 2), epochs=60, rate=0.003, decay=1e-3, seed=seed, map_layer=True)
+
+
+def film_digits() -> tuple[data.Data, np.ndarray, np.ndarray]:
+    """Digits, rows for training (the first ten blocks) and for the test (the last three)."""
+    blocks = data.digit_blocks()
+    return data.digits(), np.flatnonzero(blocks < 10), np.flatnonzero(blocks >= 10)
+
+
+def film_map(seeds: int = 20) -> dict:
+    """The network of the first film with 20 different starts."""
+    d, train, test = film_digits()
+    right = [
+        int(np.sum(film_network(s).fit(d.X[train], d.y[train]).predict(d.X[test]) == d.y[test])) for s in range(seeds)
+    ]
+    return {
+        "test_pictures": len(test),
+        "right_in_the_film": right[4],
+        "right_of_each_start": right,
+        "mean": float(np.mean(right) / len(test)),
+        "lowest": min(right) / len(test),
+        "highest": max(right) / len(test),
+    }
+
+
 EXPERIMENTS: dict[str, Callable[[], dict]] = {
     "lab2": lab2,
     "lab3": lab3,
@@ -444,4 +471,5 @@ EXPERIMENTS: dict[str, Callable[[], dict]] = {
     "lab7": lab7,
     "models": models,
     "writers": writers,
+    "film-map": film_map,
 }

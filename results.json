@@ -1,0 +1,985 @@
+{
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "statsmodels": "0.15.0"
+ },
+ "lab2": {
+  "data": "wine, 178 bottles",
+  "folds": "5 folds, 20 times",
+  "accuracy": {
+   "5 neighbours": {
+    "raw": {
+     "mean": 0.696071,
+     "low": 0.632782,
+     "high": 0.759361,
+     "folds": 100
+    },
+    "scaled": {
+     "mean": 0.960976,
+     "low": 0.930724,
+     "high": 0.991228,
+     "folds": 100
+    },
+    "scaler saw the test": {
+     "mean": 0.96096,
+     "low": 0.930948,
+     "high": 0.990972,
+     "folds": 100
+    }
+   },
+   "SVM": {
+    "raw": {
+     "mean": 0.689452,
+     "low": 0.640805,
+     "high": 0.738099,
+     "folds": 100
+    },
+    "scaled": {
+     "mean": 0.982611,
+     "low": 0.962146,
+     "high": 1.0,
+     "folds": 100
+    },
+    "scaler saw the test": {
+     "mean": 0.983468,
+     "low": 0.963702,
+     "high": 1.0,
+     "folds": 100
+    }
+   },
+   "logistic regression": {
+    "raw": {
+     "mean": 0.959556,
+     "low": 0.93239,
+     "high": 0.986721,
+     "folds": 100
+    },
+    "scaled": {
+     "mean": 0.980349,
+     "low": 0.958744,
+     "high": 1.0,
+     "folds": 100
+    },
+    "scaler saw the test": {
+     "mean": 0.980635,
+     "low": 0.959352,
+     "high": 1.0,
+     "folds": 100
+    }
+   },
+   "tree": {
+    "raw": {
+     "mean": 0.935532,
+     "low": 0.887887,
+     "high": 0.983176,
+     "folds": 100
+    },
+    "scaled": {
+     "mean": 0.936087,
+     "low": 0.888843,
+     "high": 0.983332,
+     "folds": 100
+    },
+    "scaler saw the test": {
+     "mean": 0.935532,
+     "low": 0.887887,
+     "high": 0.983176,
+     "folds": 100
+    }
+   }
+  }
+ },
+ "lab3": {
+  "data": "iris, width of the petal from its length, 13 random flowers",
+  "repeats": 1000,
+  "r2_on_the_training_points": [
+   0.937947,
+   0.947192,
+   0.957844,
+   0.964414,
+   0.972018,
+   0.977332,
+   0.982605,
+   0.986992
+  ],
+  "error_on_other_flowers_cm": [
+   0.211635,
+   0.216072,
+   0.216359,
+   0.221743,
+   0.235709,
+   0.256256,
+   0.335818,
+   0.655897
+  ],
+  "error_quartiles_cm": [
+   [
+    0.201922,
+    0.223904
+   ],
+   [
+    0.201391,
+    0.231578
+   ],
+   [
+    0.204496,
+    0.234065
+   ],
+   [
+    0.208793,
+    0.246042
+   ],
+   [
+    0.212469,
+    0.277572
+   ],
+   [
+    0.223781,
+    0.357207
+   ],
+   [
+    0.250947,
+    0.696447
+   ],
+   [
+    0.314253,
+    2.385971
+   ]
+  ],
+  "chosen_by_training_r2": {
+   "median_degree": 8.0,
+   "median_error_cm": 0.655897
+  },
+  "chosen_by_leaving_one_out": {
+   "median_degree": 2.0,
+   "median_error_cm": 0.219378
+  }
+ },
+ "lab4": {
+  "data": "diabetes, 442 patients, ten measurements",
+  "folds": "5 folds, 20 times",
+  "r2_with_constant": 0.517748,
+  "r2_without_constant_as_printed": 0.896028,
+  "r2_without_constant_against_the_mean": 0.490223,
+  "vif": {
+   "age": 1.217307,
+   "sex": 1.278071,
+   "bmi": 1.509437,
+   "bp": 1.459428,
+   "s1": 59.20251,
+   "s2": 39.19337,
+   "s3": 15.402156,
+   "s4": 8.890986,
+   "s5": 10.075967,
+   "s6": 1.484623
+  },
+  "vif_without_constant": {
+   "age": 17.876909,
+   "sex": 12.192347,
+   "bmi": 55.155355,
+   "bp": 69.404363,
+   "s1": 576.886424,
+   "s2": 244.913298,
+   "s3": 52.293365,
+   "s4": 81.350054,
+   "s5": 277.18335,
+   "s6": 93.976986
+  },
+  "columns_with_vif_at_most_10": [
+   "age",
+   "sex",
+   "bmi",
+   "bp",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "rmse": {
+   "always the mean": {
+    "mean": 77.064325,
+    "low": 72.553455,
+    "high": 81.575194,
+    "folds": 100
+   },
+   "least squares": {
+    "mean": 54.809663,
+    "low": 50.657271,
+    "high": 58.962054,
+    "folds": 100
+   },
+   "least squares without a constant": {
+    "mean": 56.340265,
+    "low": 52.014513,
+    "high": 60.666017,
+    "folds": 100
+   },
+   "least squares, VIF at most 10": {
+    "mean": 54.896278,
+    "low": 50.705469,
+    "high": 59.087086,
+    "folds": 100
+   },
+   "ridge, alpha 10": {
+    "mean": 54.760314,
+    "low": 50.612468,
+    "high": 58.908161,
+    "folds": 100
+   },
+   "lasso, alpha 1": {
+    "mean": 54.762815,
+    "low": 50.680926,
+    "high": 58.844704,
+    "folds": 100
+   }
+  },
+  "powers_up_to_49": {
+   "draws": 200,
+   "median_error_points": {
+    "ridge, raw": 1512.552434,
+    "lasso, raw": 2.046288,
+    "ridge, scaled": 5.133052,
+    "lasso, scaled": 2.059439,
+    "plain cubic": 1.998813
+   },
+   "quartiles": {
+    "ridge, raw": [
+     1272.852766,
+     25149.81369
+    ],
+    "lasso, raw": [
+     1.659885,
+     3.077915
+    ],
+    "ridge, scaled": [
+     2.530283,
+     17.024191
+    ],
+    "lasso, scaled": [
+     1.669155,
+     3.350421
+    ],
+    "plain cubic": [
+     1.831366,
+     2.227235
+    ]
+   }
+  }
+ },
+ "lab5": {
+  "border": {
+   "data": "breast cancer, mean radius and texture, 569 tumours",
+   "folds": "5 folds, 10 times",
+   "straight line, C = 1": {
+    "training": 0.891432,
+    "mean": 0.889104,
+    "low": 0.862456,
+    "high": 0.915752,
+    "folds": 50
+   },
+   "degree 6, C = 0.002": {
+    "training": 0.742003,
+    "mean": 0.741472,
+    "low": 0.711594,
+    "high": 0.77135,
+    "folds": 50
+   },
+   "degree 6, C = 1": {
+    "training": 0.905712,
+    "mean": 0.898239,
+    "low": 0.87148,
+    "high": 0.924998,
+    "folds": 50
+   },
+   "degree 6, C = 10000": {
+    "training": 0.910414,
+    "mean": 0.890865,
+    "low": 0.858489,
+    "high": 0.92324,
+    "folds": 50
+   }
+  },
+  "tree_depth": {
+   "data": "iris, four measurements",
+   "folds": "5 folds, 20 times",
+   "1": {
+    "training": 0.666667,
+    "leaves": 2.0,
+    "mean": 0.666667,
+    "low": 0.666667,
+    "high": 0.666667,
+    "folds": 100
+   },
+   "2": {
+    "training": 0.96325,
+    "leaves": 3.0,
+    "mean": 0.931667,
+    "low": 0.892909,
+    "high": 0.970424,
+    "folds": 100
+   },
+   "3": {
+    "training": 0.974083,
+    "leaves": 4.71,
+    "mean": 0.947,
+    "low": 0.907736,
+    "high": 0.986264,
+    "folds": 100
+   },
+   "4": {
+    "training": 0.99125,
+    "leaves": 6.73,
+    "mean": 0.937,
+    "low": 0.898985,
+    "high": 0.975015,
+    "folds": 100
+   },
+   "no limit": {
+    "training": 1.0,
+    "leaves": 7.87,
+    "mean": 0.936,
+    "low": 0.89866,
+    "high": 0.97334,
+    "folds": 100
+   }
+  }
+ },
+ "lab6": {
+  "data": "iris, length and width of the petal, 105 flowers for training and 45 for the test",
+  "splits": 2000,
+  "models": {
+   "SVM linear, C = 1": {
+    "right_in_the_lab_of_45": 44,
+    "interval_of_the_lab_result": [
+     0.884333,
+     0.996066
+    ],
+    "mean": 0.955478,
+    "middle_95_percent": [
+     0.911111,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.069
+   },
+   "SVM rbf, C = 0.01": {
+    "right_in_the_lab_of_45": 11,
+    "interval_of_the_lab_result": [
+     0.142355,
+     0.386734
+    ],
+    "mean": 0.319544,
+    "middle_95_percent": [
+     0.2,
+     0.933333
+    ],
+    "share_of_splits_with_45_of_45": 0.0015
+   },
+   "SVM rbf, C = 1": {
+    "right_in_the_lab_of_45": 44,
+    "interval_of_the_lab_result": [
+     0.884333,
+     0.996066
+    ],
+    "mean": 0.955811,
+    "middle_95_percent": [
+     0.911111,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.072
+   },
+   "SVM rbf, C = 10": {
+    "right_in_the_lab_of_45": 44,
+    "interval_of_the_lab_result": [
+     0.884333,
+     0.996066
+    ],
+    "mean": 0.9545,
+    "middle_95_percent": [
+     0.911111,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.0715
+   },
+   "SVM rbf, C = 100": {
+    "right_in_the_lab_of_45": 45,
+    "interval_of_the_lab_result": [
+     0.921348,
+     1.0
+    ],
+    "mean": 0.956211,
+    "middle_95_percent": [
+     0.888889,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.1085
+   },
+   "7 neighbours": {
+    "right_in_the_lab_of_45": 44,
+    "interval_of_the_lab_result": [
+     0.884333,
+     0.996066
+    ],
+    "mean": 0.958689,
+    "middle_95_percent": [
+     0.911111,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.097
+   },
+   "5 neighbours": {
+    "right_in_the_lab_of_45": 45,
+    "interval_of_the_lab_result": [
+     0.921348,
+     1.0
+    ],
+    "mean": 0.9628,
+    "middle_95_percent": [
+     0.911111,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.1475
+   },
+   "1 neighbour": {
+    "right_in_the_lab_of_45": 44,
+    "interval_of_the_lab_result": [
+     0.884333,
+     0.996066
+    ],
+    "mean": 0.957767,
+    "middle_95_percent": [
+     0.888889,
+     1.0
+    ],
+    "share_of_splits_with_45_of_45": 0.1325
+   }
+  },
+  "histogram_5_neighbours": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   24,
+   92,
+   319,
+   622,
+   646,
+   295
+  ],
+  "best_of_eight_on_the_test": {
+   "mean": 0.9721,
+   "share_of_splits_with_45_of_45": 0.244
+  },
+  "chosen_inside_the_training_part": {
+   "mean": 0.957333,
+   "low": 0.917529,
+   "high": 0.997137,
+   "folds": 50,
+   "choices": {
+    "5 neighbours": 16,
+    "1 neighbour": 13,
+    "SVM linear, C = 1": 6,
+    "SVM rbf, C = 0.01": 5,
+    "7 neighbours": 4,
+    "SVM rbf, C = 100": 4,
+    "SVM rbf, C = 10": 2
+   }
+  }
+ },
+ "lab6-series": {
+  "data": "CO2 at Mauna Loa, 525 months from April 1958 to December 2001",
+  "test": "the next 12 months from every second year, always after the months used for the fit",
+  "rmse_ppm": {
+   "last year again plus growth": {
+    "mean": 0.688472,
+    "largest": 1.512027,
+    "starts": 17
+   },
+   "ARIMA(3,1,2), as in the lab": {
+    "mean": 2.260421,
+    "largest": 4.24133,
+    "starts": 17
+   },
+   "seasonal ARIMA(0,1,1)(0,1,1)12": {
+    "mean": 0.494403,
+    "largest": 0.972043,
+    "starts": 17
+   }
+  },
+  "each_start": {
+   "last year again plus growth": [
+    0.563126,
+    0.74438,
+    1.06855,
+    1.512027,
+    0.186061,
+    0.600374,
+    0.432932,
+    0.344783,
+    0.619476,
+    0.315861,
+    0.481718,
+    0.341149,
+    0.710154,
+    1.024194,
+    0.821299,
+    1.492395,
+    0.445551
+   ],
+   "ARIMA(3,1,2), as in the lab": [
+    1.53043,
+    1.300656,
+    2.210156,
+    1.337923,
+    2.686959,
+    1.961413,
+    3.179414,
+    2.48648,
+    2.007045,
+    2.101781,
+    2.711638,
+    2.887107,
+    4.24133,
+    2.199132,
+    2.175196,
+    1.985081,
+    1.425411
+   ],
+   "seasonal ARIMA(0,1,1)(0,1,1)12": [
+    0.360485,
+    0.489765,
+    0.972043,
+    0.472359,
+    0.429908,
+    0.175699,
+    0.222248,
+    0.5918,
+    0.389795,
+    0.546479,
+    0.257979,
+    0.653089,
+    0.634433,
+    0.49998,
+    0.674382,
+    0.763183,
+    0.271216
+   ]
+  },
+  "inside_the_sample": {
+   "rmse_of_the_logarithm": 0.251376,
+   "rmse_without_the_first_month": 0.002211,
+   "durbin_watson": 0.999813,
+   "durbin_watson_without_the_first_month": 1.881755
+  }
+ },
+ "lab7": {
+  "data": "iris, standardised",
+  "starts": 200,
+  "elbow": {
+   "1": {
+    "lab": 450.0,
+    "best": 450.0,
+    "median_start": 450.0,
+    "share_of_starts_within_1_percent": 1.0,
+    "silhouette": null
+   },
+   "2": {
+    "lab": 190.47,
+    "best": 190.46853,
+    "median_start": 190.46853,
+    "share_of_starts_within_1_percent": 1.0,
+    "silhouette": 0.552474
+   },
+   "3": {
+    "lab": 119.14,
+    "best": 119.139015,
+    "median_start": 119.139015,
+    "share_of_starts_within_1_percent": 0.985,
+    "silhouette": 0.459432
+   },
+   "4": {
+    "lab": 98.39,
+    "best": 94.627999,
+    "median_start": 98.370515,
+    "share_of_starts_within_1_percent": 0.35,
+    "silhouette": 0.402781
+   },
+   "5": {
+    "lab": 76.22,
+    "best": 75.542488,
+    "median_start": 83.235755,
+    "share_of_starts_within_1_percent": 0.2,
+    "silhouette": 0.380156
+   },
+   "6": {
+    "lab": 63.57,
+    "best": 62.849118,
+    "median_start": 67.752459,
+    "share_of_starts_within_1_percent": 0.105,
+    "silhouette": 0.376984
+   },
+   "7": {
+    "lab": 54.28,
+    "best": 54.261272,
+    "median_start": 58.956962,
+    "share_of_starts_within_1_percent": 0.075,
+    "silhouette": 0.362782
+   },
+   "8": {
+    "lab": 51.21,
+    "best": 46.312516,
+    "median_start": 51.177945,
+    "share_of_starts_within_1_percent": 0.1,
+    "silhouette": 0.381414
+   },
+   "9": {
+    "lab": 40.18,
+    "best": 39.825061,
+    "median_start": 45.005209,
+    "share_of_starts_within_1_percent": 0.09,
+    "silhouette": 0.375564
+   }
+  },
+  "columns": {
+   "sepals": {
+    "accuracy": 0.786667,
+    "adjusted_rand": 0.546202
+   },
+   "petals": {
+    "accuracy": 0.96,
+    "adjusted_rand": 0.885697
+   },
+   "three columns of the lab": {
+    "accuracy": 0.806667,
+    "adjusted_rand": 0.571739
+   },
+   "all four": {
+    "accuracy": 0.833333,
+    "adjusted_rand": 0.620135
+   }
+  },
+  "linkage": {
+   "ward": {
+    "accuracy": 0.773333,
+    "sizes": [
+     49,
+     58,
+     43
+    ]
+   },
+   "complete": {
+    "accuracy": 0.74,
+    "sizes": [
+     49,
+     89,
+     12
+    ]
+   },
+   "average": {
+    "accuracy": 0.686667,
+    "sizes": [
+     50,
+     97,
+     3
+    ]
+   },
+   "single": {
+    "accuracy": 0.66,
+    "sizes": [
+     49,
+     1,
+     100
+    ]
+   }
+  },
+  "pca_share": [
+   0.729624,
+   0.228508,
+   0.036689,
+   0.005179
+  ],
+  "pca_share_without_scaling": [
+   0.924619,
+   0.053066,
+   0.017103,
+   0.005212
+  ]
+ },
+ "models": {
+  "iris": {
+   "cases": 150,
+   "folds": "5 folds, 5 times",
+   "models": {
+    "always the largest class": {
+     "mean": 0.333333,
+     "low": 0.333333,
+     "high": 0.333333,
+     "folds": 25,
+     "choices": {
+      "fixed": 25
+     }
+    },
+    "tree": {
+     "mean": 0.934667,
+     "low": 0.892588,
+     "high": 0.976745,
+     "folds": 25,
+     "choices": {
+      "depth 2": 16,
+      "depth 4": 6,
+      "depth 8": 3
+     }
+    },
+    "nearest neighbours": {
+     "mean": 0.949333,
+     "low": 0.909146,
+     "high": 0.989521,
+     "folds": 25,
+     "choices": {
+      "K = 9": 9,
+      "K = 15": 6,
+      "K = 5": 5,
+      "K = 3": 3,
+      "K = 1": 2
+     }
+    },
+    "logistic regression": {
+     "mean": 0.961333,
+     "low": 0.918984,
+     "high": 1.0,
+     "folds": 25,
+     "choices": {
+      "C = 10.0": 19,
+      "C = 1.0": 6
+     }
+    },
+    "neural network, 32 neurons": {
+     "mean": 0.961333,
+     "low": 0.928059,
+     "high": 0.994608,
+     "folds": 25,
+     "choices": {
+      "fixed": 25
+     }
+    },
+    "SVM rbf": {
+     "mean": 0.954667,
+     "low": 0.916284,
+     "high": 0.993049,
+     "folds": 25,
+     "choices": {
+      "C = 1.0": 20,
+      "C = 10.0": 4,
+      "C = 100.0": 1
+     }
+    }
+   }
+  },
+  "wine": {
+   "cases": 178,
+   "folds": "5 folds, 5 times",
+   "models": {
+    "always the largest class": {
+     "mean": 0.399048,
+     "low": 0.381605,
+     "high": 0.41649,
+     "folds": 25,
+     "choices": {
+      "fixed": 25
+     }
+    },
+    "tree": {
+     "mean": 0.936254,
+     "low": 0.876716,
+     "high": 0.995792,
+     "folds": 25,
+     "choices": {
+      "depth 4": 19,
+      "depth 2": 3,
+      "depth 8": 3
+     }
+    },
+    "nearest neighbours": {
+     "mean": 0.961778,
+     "low": 0.928328,
+     "high": 0.995227,
+     "folds": 25,
+     "choices": {
+      "K = 15": 15,
+      "K = 5": 5,
+      "K = 9": 4,
+      "K = 1": 1
+     }
+    },
+    "logistic regression": {
+     "mean": 0.977587,
+     "low": 0.957587,
+     "high": 0.997588,
+     "folds": 25,
+     "choices": {
+      "C = 0.1": 10,
+      "C = 0.01": 8,
+      "C = 10.0": 4,
+      "C = 1.0": 3
+     }
+    },
+    "neural network, 32 neurons": {
+     "mean": 0.980921,
+     "low": 0.957621,
+     "high": 1.0,
+     "folds": 25,
+     "choices": {
+      "fixed": 25
+     }
+    },
+    "SVM rbf": {
+     "mean": 0.977587,
+     "low": 0.955482,
+     "high": 0.999693,
+     "folds": 25,
+     "choices": {
+      "C = 1.0": 15,
+      "C = 0.1": 5,
+      "C = 10.0": 5
+     }
+    }
+   }
+  },
+  "breast cancer": {
+   "cases": 569,
+   "folds": "5 folds, 5 times",
+   "models": {
+    "always the largest class": {
+     "mean": 0.627418,
+     "low": 0.622939,
+     "high": 0.631897,
+     "folds": 25,
+     "choices": {
+      "fixed": 25
+     }
+    },
+    "tree": {
+     "mean": 0.936712,
+     "low": 0.910441,
+     "high": 0.962982,
+     "folds": 25,
+     "choices": {
+      "depth 4": 12,
+      "depth 8": 12,
+      "depth 2": 1
+     }
+    },
+    "nearest neighbours": {
+     "mean": 0.964844,
+     "low": 0.942616,
+     "high": 0.987072,
+     "folds": 25,
+     "choices": {
+      "K = 3": 10,
+      "K = 9": 9,
+      "K = 5": 5,
+      "K = 15": 1
+     }
+    },
+    "logistic regression": {
+     "mean": 0.976792,
+     "low": 0.962416,
+     "high": 0.991169,
+     "folds": 25,
+     "choices": {
+      "C = 1.0": 14,
+      "C = 0.1": 9,
+      "C = 10.0": 2
+     }
+    },
+    "neural network, 32 neurons": {
+     "mean": 0.976088,
+     "low": 0.963915,
+     "high": 0.98826,
+     "folds": 25,
+     "choices": {
+      "fixed": 25
+     }
+    },
+    "SVM rbf": {
+     "mean": 0.97574,
+     "low": 0.960959,
+     "high": 0.990521,
+     "folds": 25,
+     "choices": {
+      "C = 1.0": 19,
+      "C = 10.0": 6
+     }
+    }
+   }
+  }
+ },
+ "film-map": {
+  "test_pictures": 414,
+  "right_in_the_film": 362,
+  "right_of_each_start": [
+   363,
+   365,
+   366,
+   353,
+   362,
+   379,
+   369,
+   365,
+   352,
+   377,
+   366,
+   353,
+   354,
+   371,
+   357,
+   356,
+   368,
+   360,
+   363,
+   372
+  ],
+  "mean": 0.87814,
+  "lowest": 0.850242,
+  "highest": 0.915459
+ }
+}

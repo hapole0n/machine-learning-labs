@@ -24,9 +24,9 @@ from wykres import GRAY, NAVY, RED, plt
 
 from mllabs import data, metrics, validation
 from mllabs.cluster import kmeans, spread_start
+from mllabs.experiments import LAB6, film_digits, film_network
 from mllabs.linear import lasso
 from mllabs.neighbours import Neighbours
-from mllabs.network import Network
 from mllabs.prepare import Standardise
 from mllabs.svm import SVM
 from mllabs.tree import Tree
@@ -105,9 +105,8 @@ def stamps(X: np.ndarray, y: np.ndarray, size: int) -> list[Image.Image]:
 
 def banner() -> None:
     """A network with two neurons in its last hidden layer learns ten digits. The test pictures move on its map."""
-    d, blocks = data.digits(), data.digit_blocks()
-    train, test = np.flatnonzero(blocks < 10), np.flatnonzero(blocks >= 10)
-    net = Network((64, 32, 2), epochs=60, rate=0.003, decay=1e-3, seed=4, map_layer=True)
+    d, train, test = film_digits()
+    net = film_network()
     per_epoch = int(np.ceil(len(train) / net.batch))
     last = per_epoch * net.epochs
     wanted = np.unique(np.round(np.r_[0, np.geomspace(1, last, 110)]).astype(int))
@@ -498,8 +497,6 @@ def splits() -> None:
     """The split of the lab and then 2000 others, one by one: how many of 45 flowers five neighbours name."""
     from sklearn.model_selection import train_test_split
 
-    from mllabs.experiments import LAB6
-
     d = data.iris(petals=True)
     rng = np.random.default_rng(0)
     model = LAB6["5 neighbours"]
@@ -535,7 +532,8 @@ def splits() -> None:
                 if v:
                     axis.text(x, v, str(v), ha="center", va="bottom", fontsize=7)
             axis.set(xlim=(35.4, 45.6), ylim=(0, max(5, bins.max() * 1.18)), xticks=range(36, 46))
-            axis.annotate("lab sheet", (45, 0), (45, axis.get_ylim()[1] * 0.9), ha="center", fontsize=8, color=RED,
+            top = axis.get_ylim()[1]
+            axis.annotate("lab sheet", (45, bins[-1] + top * 0.09 * (n > 0)), (45, top * 0.92), ha="center", fontsize=8, color=RED,
                           arrowprops={"arrowstyle": "->", "color": RED, "lw": 1})  # fmt: skip
             small(axis, "Test flowers named correctly, of 45", "", "number of splits")
 
