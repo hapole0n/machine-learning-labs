@@ -53,8 +53,8 @@ def digits() -> Data:
 def digit_blocks(n: int = 1797, blocks: int = WRITERS) -> np.ndarray:
     """Number of the consecutive block of every digit.
 
-    The file does not say who wrote a digit. It says that 13 people did, and the digits stand in the order in which they
-    were collected. Consecutive blocks are therefore only an approximation of the writers.
+    The file does not say who wrote a digit. It says that 13 people did. The order of the digits is assumed to be
+    the order of collection, so consecutive blocks are only an approximation of the writers.
     """
     return np.arange(n) * blocks // n
 

@@ -38,8 +38,7 @@ def compared() -> None:
             ax.text(100.8, i, f"{m['mean']:.1f}", va="center", fontsize=9, color=colour)
         ax.set_title(title)
         ax.set_xlim(75, 100)
-        base = table[names[0]]["mean"] * 100
-        ax.text(75.4, 0, f"{base:.1f}%, off the scale", va="center", fontsize=8.5, color=GRAY)
+        ax.text(75.4, 0, "off the scale", va="center", fontsize=8.5, color=GRAY)
         ax.set_xlabel("right answers, %")
     axes[0].set_yticks(range(len(names)), names)
     axes[0].invert_yaxis()

@@ -11,6 +11,7 @@ EN, PL = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "README.
 L4, L6, L7, SERIES = R["lab4"], R["lab6"], R["lab7"], R["lab6-series"]["rmse_ppm"]
 NESTED = L6["chosen_inside_the_training_part"]
 DEPTH = R["lab5"]["tree_depth"]
+WRITERS = [m for name, m in R["writers"]["models"].items() if name != "always the largest class"]
 POWERS = L4["powers_up_to_49"]["median_error_points"]
 
 
@@ -48,6 +49,7 @@ POWERS = L4["powers_up_to_49"]["median_error_points"]
         (L7["pca_share"][0] * 100, "{:.1f}%"),
         (L7["pca_share_without_scaling"][0] * 100, "{:.1f}%"),
         (R["film-map"]["right_in_the_film"], "{:d}"),
+        *[(m[kind]["mean"] * 100, "{:.1f}") for m in WRITERS for kind in ("random", "blocks")],
         (R["film-map"]["lowest"] * 100, "{:.0f}"),
         (R["film-map"]["highest"] * 100, "{:.0f}%"),
     ],

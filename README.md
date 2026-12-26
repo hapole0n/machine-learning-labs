@@ -16,12 +16,12 @@ scipy and statsmodels. The results are measured with repeated folds and interval
 
 ![Splits of 150 flowers drawn one after another, the histogram of right answers grows and shows that 45 of 45 is not the usual result](docs/assets/lab6_splits.webp)
 
-*Each split takes 45 flowers for the test (in colour) and trains on the other 105. The red bar is the result from my lab.*
+*Each split takes 45 flowers for the test (in colour) and trains on the other 105. The red bar counts splits with the result of my lab.*
 
 **The film at the top.** A network from this package learns ten digits. Its last hidden layer has only two neurons, so every test
-picture has a place on a flat map. The background is the answer of the network, the ink is the true digit. None of the 414 pictures
-was used for training. At the end 362 are right, 87%. With 20 different random starts it is 85 to 92%. I took this start because
-its map is easy to read. The network is my addition, it was not a part of the labs.
+picture has a place on a flat map. The background is the answer of the network, the ink is the true digit. None of the 414
+pictures was used for training. At the end 362 are right, 87%. With 20 different random starts it is 85 to 92%. I took this start
+because its map is easy to read. The network is my addition, it was not a part of the labs.
 
 ## What each lab says after the second look
 
@@ -36,8 +36,8 @@ its map is easy to read. The network is my addition, it was not a part of the la
 | 6 | ARIMA(3,1,2) | compared on the months of the fit | on CO2 it loses to "last year again": 2.26 against 0.69 ppm. A seasonal model has 0.49 ppm |
 | 7 | k-means | one start for every K | at K = 8 the lab stopped at a sum of squares of 51.2, the best of 200 starts has 46.3 |
 
-The course files with exam grades, house prices and sales have no licence, so I do not publish them. Labs 3, 4 and the
-time series are repeated on other data, and those rows compare the method, not the same numbers.
+The course files with exam grades, house prices and sales have no licence, so I do not publish them. Labs 3, 4 and the time series
+are repeated on other data, and those rows compare the method, not the same numbers.
 
 ## The models side by side
 
@@ -51,9 +51,13 @@ intervals of all trained models overlap. With 150 to 569 cases I cannot name a w
 
 ![Digits: random folds against folds of consecutive blocks](docs/assets/writers.png)
 
-The 1797 digits were written by 13 people. A random split puts one person on both sides, and the test becomes easier. The file does
-not say who wrote what, but its description names 13 people, and the pictures stand in the order of collection. I leave out
-one of 13 consecutive blocks at a time. This is an approximation of a new person. @@WRITERS_EN@@
+The 1797 digits were written by 13 people. A random split puts one person on both sides, and the test becomes easier. The file
+does not say who wrote what, but its description names 13 people. I assume that the pictures stand in the order in which
+they were collected and leave out one of 13 consecutive blocks at a time. This is an approximation of a new person.
+
+All five models lose something. The tree falls from 87.1 to 83.5%, the network from 97.5 to 95.4%, logistic regression from 96.7
+to 94.8%. Nearest neighbours (98.8 to 98.1%) and the SVM (99.1 to 98.8%) lose least. The intervals of both kinds of folds overlap
+for every model, so 13 people are too few to say how large the loss is.
 
 ## One film for every lab
 
@@ -87,12 +91,13 @@ The 45 flowers of a test give a coarse scale: one flower is 2.2 percentage point
 92.1% (Wilson), so the result never said more than "probably above 92%".
 
 Then comes the choice. In the lab I tried several variants on the same 45 flowers and named the best. Eight of them are repeated
-here: support vector machines with a linear and an RBF kernel, and three values of K. In 24% of the 2000 splits at least one of the eight gets 45 of 45. The mean of the best one is
-97.2%, while no single variant is above 96.3%. The difference is made by choosing on the test.
+here: support vector machines with a linear and an RBF kernel, and three values of K. In 24% of the 2000 splits at least one of
+the eight gets 45 of 45. The mean of the best one is 97.2%, while no single variant is above 96.3%. The difference is made by
+choosing on the test.
 
-The repair is in [validation.py](src/mllabs/validation.py): `nested()` gives every candidate only folds of the training part, and the
-outer test part is used once. A test in [test_measuring.py](tests/test_measuring.py) feeds it labels drawn at random. Choosing on the
-test then reports more than 60% for pure chance, `nested()` stays near 50%.
+The repair is in [validation.py](src/mllabs/validation.py): `nested()` gives every candidate only folds of the training part, and
+the outer test part is used once. A test in [test_measuring.py](tests/test_measuring.py) feeds it labels drawn at random. Choosing
+on the test then reports more than 60% for pure chance, `nested()` stays near 50%.
 
 ```mermaid
 flowchart LR
@@ -107,8 +112,8 @@ flowchart LR
 ![Forecasts of ARIMA models on months they have not seen](docs/assets/forecast.png)
 
 Time series need another kind of fold. A forecast is tested only on months after those of the fit, 17 times. In the lab I compared
-errors on the months of the fit, and there the first month alone, which has no predecessor, makes the error of the CO2 logarithm 0.25
-instead of 0.002.
+errors on the months of the fit, and there the first month alone, which has no predecessor, makes the error of the CO2 logarithm
+0.25 instead of 0.002.
 
 ## What went wrong and what I changed
 
@@ -159,7 +164,7 @@ print(validation.score_folds(Tree, d.X, d.y, validation.repeated_folds(d.y, 5, 2
 src/mllabs   prepare, linear, logistic, tree, neighbours, svm, cluster, series, network: the algorithms
              metrics, validation: how results are measured
              experiments, cli: every number of this page
-tests/       81 tests: against scikit-learn, scipy and statsmodels, folds, intervals, numbers of this page
+tests/       91 tests: against scikit-learn, scipy and statsmodels, folds, intervals, numbers of this page
 coursework/  my answers from labs 2 to 7 (Polish)
 tools/       films and charts
 results.json all numbers with the versions of the libraries
@@ -188,9 +193,9 @@ Laboratories of the course Machine Learning (Uczenie maszynowe), master's degree
 The six lab files are from 12 November to 17 December 2026.
 
 The notebooks in `coursework/` are cleaned copies made on 26 December 2026 and carry that date in git: only my answers and the
-code that belongs to them, without the sheets, the template code and the data of the course. One file is an untouched original with its real date, the
-drawing of the tree from lab 5 (3 December). It was put into git in December 2026 as well. The package, the tests and the films
-carry the day on which they were written.
+code that belongs to them, without the sheets, the template code and the data of the course. One file is an untouched original
+with its real date, the drawing of the tree from lab 5 (3 December). It was put into git in December 2026 as well. The package,
+the tests and the films carry the day on which they were written.
 
 Code: MIT, see [LICENSE](LICENSE). Fonts in `tools/style/fonts`: SIL Open Font License.
 

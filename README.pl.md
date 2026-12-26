@@ -16,7 +16,7 @@ i statsmodels. Wyniki pochodzą z powtarzanej walidacji krzyżowej i mają przed
 
 ![Kolejne losowane podziały 150 kwiatów, histogram trafień rośnie i pokazuje, że 45 z 45 nie jest typowym wynikiem](docs/assets/lab6_splits.webp)
 
-*Każdy podział bierze 45 kwiatów do testu (kolorowe), a uczy się na pozostałych 105. Czerwony słupek to wynik z mojego laboratorium.*
+*Każdy podział bierze 45 kwiatów do testu (kolorowe), a uczy się na pozostałych 105. Czerwony słupek liczy podziały z takim wynikiem jak na moim laboratorium.*
 
 **Film na górze.** Sieć z tego pakietu uczy się dziesięciu cyfr. Jej ostatnia warstwa ukryta ma tylko dwa neurony, dlatego każdy
 obrazek testowy ma swoje miejsce na płaskiej mapie. Kolor tła to odpowiedź sieci, kolor cyfry to prawda. Żaden z 414 obrazków nie brał
@@ -52,8 +52,12 @@ wszystkich uczonych modeli na siebie nachodzą. Przy 150 do 569 przypadkach nie 
 ![Cyfry: podziały losowe i podziały na kolejne bloki](docs/assets/writers.png)
 
 1797 cyfr napisało 13 osób. Losowy podział umieszcza tę samą osobę po obu stronach i test robi się łatwiejszy. Plik nie mówi, kto
-napisał którą cyfrę, ale jego opis podaje 13 osób, a obrazki stoją w kolejności zbierania. Za każdym razem odkładam jeden z 13
-kolejnych bloków, co w przybliżeniu odpowiada nowej osobie. @@WRITERS_PL@@
+napisał którą cyfrę, ale jego opis podaje 13 osób. Zakładam, że obrazki stoją w kolejności zbierania, i za każdym razem
+odkładam jeden z 13 kolejnych bloków, co w przybliżeniu odpowiada nowej osobie.
+
+Coś traci każdy z pięciu modeli. Drzewo spada z 87,1 do 83,5%, sieć z 97,5 do 95,4%, regresja logistyczna z 96,7 do 94,8%. Najmniej
+tracą najbliżsi sąsiedzi (z 98,8 do 98,1%) i SVM (z 99,1 do 98,8%). Przedziały obu rodzajów podziałów nachodzą na siebie w każdym
+modelu, więc 13 osób to za mało, żeby powiedzieć, jak duża jest ta strata.
 
 ## Film z każdego laboratorium
 
@@ -159,7 +163,7 @@ jakości są w [wydaniu](https://github.com/hapole0n/machine-learning-labs/relea
 src/mllabs   prepare, linear, logistic, tree, neighbours, svm, cluster, series, network: algorytmy
              metrics, validation: sposób mierzenia
              experiments, cli: każda liczba z tej strony
-tests/       81 testów: względem scikit-learn, scipy i statsmodels, podziały, przedziały, liczby z tej strony
+tests/       91 testów: względem scikit-learn, scipy i statsmodels, podziały, przedziały, liczby z tej strony
 coursework/  moje odpowiedzi z laboratoriów od 2 do 7
 tools/       filmy i wykresy
 results.json wszystkie liczby i wersje bibliotek
