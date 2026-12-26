@@ -139,7 +139,7 @@ mllabs run lab6                                    # 2000 podziałów, około dw
 pytest
 ```
 
-`mllabs run all --save results.json` powtarza każdą liczbę z tej strony. Najdłużej trwają cyfry, około dziesięciu minut.
+`mllabs run all --save results.json` powtarza każdą liczbę z tej strony. Najdłużej trwają cyfry, około piętnastu minut.
 Filmy i wykresy: `pip install -e ".[pictures]"`, potem `python tools/films.py` i `python tools/charts.py`.
 
 ```python

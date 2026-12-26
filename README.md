@@ -139,7 +139,7 @@ mllabs run lab6                                    # the 2000 splits, about two 
 pytest
 ```
 
-`mllabs run all --save results.json` repeats every number of this page. The longest part are the digits, about ten minutes.
+`mllabs run all --save results.json` repeats every number of this page. The digits take longest, about fifteen minutes.
 Films and charts: `pip install -e ".[pictures]"`, then `python tools/films.py` and `python tools/charts.py`.
 
 ```python
