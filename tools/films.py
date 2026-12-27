@@ -446,7 +446,7 @@ def lab5() -> None:
             f"{plan[i][0]} questions",
             f"training {results[plan[i][0]][0]} of 120",
             f"30 other flowers: {results[plan[i][0]][1]} right",
-            f"full trees in 100 folds: {scores.mean() * 100:.1f}% on average",
+            f"two measurements, 100 folds: {scores.mean() * 100:.1f}% on average",
         ],
         [100] * (len(plan) - 1) + [2500],
         h=330,

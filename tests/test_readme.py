@@ -1,9 +1,12 @@
 """The numbers of both README files against results.json."""
 
 import json
+from itertools import combinations
 from pathlib import Path
 
 import pytest
+
+from mllabs.validation import corrected_interval, mean_interval
 
 ROOT = Path(__file__).resolve().parent.parent
 R = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
@@ -11,7 +14,9 @@ EN, PL = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "README.
 L4, L6, L7, SERIES = R["lab4"], R["lab6"], R["lab7"], R["lab6-series"]["rmse_ppm"]
 NESTED = L6["chosen_inside_the_training_part"]
 DEPTH = R["lab5"]["tree_depth"]
-WRITERS = [m for name, m in R["writers"]["models"].items() if name != "always the largest class"]
+BASELINE = "always the largest class"
+WRITERS = [m for name, m in R["writers"]["models"].items() if name != BASELINE]
+TUMOURS = R["models"]["breast cancer"]["models"]
 POWERS = L4["powers_up_to_49"]["median_error_points"]
 
 
@@ -48,6 +53,10 @@ POWERS = L4["powers_up_to_49"]["median_error_points"]
         (L7["elbow"]["3"]["silhouette"], "{:.2f}"),
         (L7["pca_share"][0] * 100, "{:.1f}%"),
         (L7["pca_share_without_scaling"][0] * 100, "{:.1f}%"),
+        (TUMOURS["tree"]["low"] * 100, "{:.1f}"),
+        (TUMOURS["tree"]["high"] * 100, "{:.1f}%"),
+        (TUMOURS["neural network, 32 neurons"]["low"] * 100, "{:.1f}"),
+        (TUMOURS["neural network, 32 neurons"]["high"] * 100, "{:.1f}%"),
         (R["film-map"]["right_in_the_film"], "{:d}"),
         *[(m[kind]["mean"] * 100, "{:.1f}") for m in WRITERS for kind in ("random", "blocks")],
         (R["film-map"]["lowest"] * 100, "{:.0f}"),
@@ -58,3 +67,42 @@ def test_number_stands_in_both_languages(value, text):
     shown = text.format(value)
     assert shown in EN
     assert shown.replace(".", ",") in PL
+
+
+def overlap(a: dict, b: dict) -> bool:
+    return a["low"] <= b["high"] and b["low"] <= a["high"]
+
+
+def test_one_pair_of_trained_models_does_not_overlap():
+    """The sentence under models.png: only the tree and the network on the tumours are apart."""
+    apart = [
+        (name, a, b)
+        for name, table in R["models"].items()
+        for a, b in combinations([m for m in table["models"] if m != BASELINE], 2)
+        if not overlap(table["models"][a], table["models"][b])
+    ]
+    assert apart == [("breast cancer", "tree", "neural network, 32 neurons")]
+
+
+def test_intervals_of_the_digits():
+    """Widened, because the 13 folds share training data. Both kinds of folds overlap for every model."""
+    for m in WRITERS:
+        for v in m.values():
+            low, high = corrected_interval(v["each_fold"], 1 / 13)
+            assert (v["low"], v["high"]) == pytest.approx((low, min(high, 1)), abs=1e-5)
+            plain = mean_interval(v["each_fold"])
+            assert (high - low) / (plain[1] - plain[0]) == pytest.approx(1.44, abs=0.005)
+        assert overlap(m["random"], m["blocks"])
+
+
+def test_fits_that_do_not_converge():
+    """The line about statsmodels under Limits."""
+    lab, seasonal = R["lab6-series"]["convergence"].values()
+    a, b = lab["not_converged_after_100_steps"], seasonal["not_converged_after_100_steps"]
+    assert lab["fits"] == seasonal["fits"] == 17
+    assert f"{a} of the 17 fits of ARIMA(3,1,2) and {b} of the 17 seasonal ones" in " ".join(EN.split())
+    assert f"{a} z 17 dopasowań ARIMA(3,1,2) i {b} z 17 sezonowych" in " ".join(PL.split())
+    assert (a, b) == (lab["not_converged_after_1000_steps"], seasonal["not_converged_after_1000_steps"])
+    means = " and ".join(f"{v['rmse_ppm_with_1000_steps']:.2f}" for v in (lab, seasonal))
+    assert f"the means ({means} ppm) stay the same" in " ".join(EN.split())
+    assert f"średnie ({means.replace('and', 'i').replace('.', ',')} ppm) się nie zmieniają" in " ".join(PL.split())
