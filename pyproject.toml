@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mllabs"
 version = "1.0.0"
-description = "Six machine learning labs: own numpy algorithms, tested against scikit-learn, and results measured again"
+description = "Six machine learning labs: algorithms in numpy, tested against scikit-learn, and results measured again"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

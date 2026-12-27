@@ -1,4 +1,4 @@
-"""Own algorithms against scikit-learn, scipy and statsmodels on the data of the labs."""
+"""The algorithms against scikit-learn, scipy and statsmodels on the data of the labs."""
 
 import numpy as np
 import pytest

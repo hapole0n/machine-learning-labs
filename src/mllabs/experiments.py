@@ -287,14 +287,20 @@ def lab6_splits(splits: int = 2000) -> dict:
     }
 
 
-def _arima(order: tuple, seasonal: tuple = (0, 0, 0, 0)) -> Callable:
-    from statsmodels.tsa.statespace.sarimax import SARIMAX
+class Arima:
+    """Forecast from an ARIMA model of the logarithm, fitted by statsmodels. Counts the fits that did not converge."""
 
-    def forecast(past: np.ndarray, steps: int) -> np.ndarray:
-        fit = SARIMAX(np.log(past), order=order, seasonal_order=seasonal).fit(disp=0, maxiter=100)
+    def __init__(self, order: tuple, seasonal: tuple = (0, 0, 0, 0), limit: int = 100):
+        self.order, self.seasonal, self.limit = order, seasonal, limit
+        self.fits, self.unfinished = 0, 0
+
+    def __call__(self, past: np.ndarray, steps: int) -> np.ndarray:
+        from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+        fit = SARIMAX(np.log(past), order=self.order, seasonal_order=self.seasonal).fit(disp=0, maxiter=self.limit)
+        self.fits += 1
+        self.unfinished += not fit.mle_retvals["converged"]
         return np.exp(fit.forecast(steps))
-
-    return forecast
 
 
 def lab6_series() -> dict:
@@ -305,13 +311,24 @@ def lab6_series() -> dict:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         residual = SARIMAX(np.log(x), order=(3, 1, 2)).fit(disp=0, maxiter=100).resid
+        orders = {
+            "ARIMA(3,1,2), as in the lab": ((3, 1, 2),),
+            "seasonal ARIMA(0,1,1)(0,1,1)12": ((0, 1, 1), (0, 1, 1, 12)),
+        }
+        rules = {name: Arima(*order) for name, order in orders.items()}
         errors = {
             name: rolling_errors(x, f, 120, 24)
-            for name, f in {
-                "last year again plus growth": last_year_again,
-                "ARIMA(3,1,2), as in the lab": _arima((3, 1, 2)),
-                "seasonal ARIMA(0,1,1)(0,1,1)12": _arima((0, 1, 1), (0, 1, 1, 12)),
-            }.items()
+            for name, f in {"last year again plus growth": last_year_again, **rules}.items()
+        }
+        longer = {name: Arima(*order, limit=1000) for name, order in orders.items()}
+        convergence = {
+            name: {
+                "fits": rules[name].fits,
+                "not_converged_after_100_steps": rules[name].unfinished,
+                "rmse_ppm_with_1000_steps": float(rolling_errors(x, f, 120, 24).mean()),
+                "not_converged_after_1000_steps": f.unfinished,
+            }
+            for name, f in longer.items()
         }
     return {
         "data": "CO2 at Mauna Loa, 525 months from April 1958 to December 2001",
@@ -320,6 +337,7 @@ def lab6_series() -> dict:
             k: {"mean": float(e.mean()), "largest": float(e.max()), "starts": len(e)} for k, e in errors.items()
         },
         "each_start": {k: e.tolist() for k, e in errors.items()},
+        "convergence": convergence,
         "inside_the_sample": {
             "rmse_of_the_logarithm": metrics.rmse(residual, 0 * residual),
             "rmse_without_the_first_month": metrics.rmse(residual[1:], 0 * residual[1:]),
@@ -422,7 +440,7 @@ def writers() -> dict:
                 grid, d.X, d.y, outer, lambda rows, g=groups: list(validation.group_folds(g[rows], 4))
             )
             row[kind] = {
-                **_pack(s, validation.mean_interval(s)),
+                **_pack(s, validation.corrected_interval(s, 1 / data.WRITERS)),
                 "each_fold": s.tolist(),
                 "choices": dict(Counter(picks).most_common()),
             }

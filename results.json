@@ -604,6 +604,20 @@
     0.271216
    ]
   },
+  "convergence": {
+   "ARIMA(3,1,2), as in the lab": {
+    "fits": 17,
+    "not_converged_after_100_steps": 4,
+    "rmse_ppm_with_1000_steps": 2.260421,
+    "not_converged_after_1000_steps": 4
+   },
+   "seasonal ARIMA(0,1,1)(0,1,1)12": {
+    "fits": 17,
+    "not_converged_after_100_steps": 12,
+    "rmse_ppm_with_1000_steps": 0.494403,
+    "not_converged_after_1000_steps": 12
+   }
+  },
   "inside_the_sample": {
    "rmse_of_the_logarithm": 0.251376,
    "rmse_without_the_first_month": 0.002211,
@@ -960,8 +974,8 @@
    "always the largest class": {
     "random": {
      "mean": 0.074569,
-     "low": 0.068546,
-     "high": 0.080592,
+     "low": 0.065875,
+     "high": 0.083263,
      "folds": 13,
      "each_fold": [
       0.071942,
@@ -984,8 +998,8 @@
     },
     "blocks": {
      "mean": 0.097379,
-     "low": 0.095216,
-     "high": 0.099542,
+     "low": 0.094256,
+     "high": 0.100501,
      "folds": 13,
      "each_fold": [
       0.100719,
@@ -1010,8 +1024,8 @@
    "tree": {
     "random": {
      "mean": 0.871406,
-     "low": 0.85275,
-     "high": 0.890062,
+     "low": 0.844479,
+     "high": 0.898333,
      "folds": 13,
      "each_fold": [
       0.884892,
@@ -1035,8 +1049,8 @@
     },
     "blocks": {
      "mean": 0.835306,
-     "low": 0.80124,
-     "high": 0.869373,
+     "low": 0.786135,
+     "high": 0.884477,
      "folds": 13,
      "each_fold": [
       0.76259,
@@ -1062,8 +1076,8 @@
    "nearest neighbours": {
     "random": {
      "mean": 0.987761,
-     "low": 0.981736,
-     "high": 0.993786,
+     "low": 0.979065,
+     "high": 0.996457,
      "folds": 13,
      "each_fold": [
       0.985612,
@@ -1088,8 +1102,8 @@
     },
     "blocks": {
      "mean": 0.981096,
-     "low": 0.967731,
-     "high": 0.994461,
+     "low": 0.961806,
+     "high": 1.0,
      "folds": 13,
      "each_fold": [
       0.920863,
@@ -1115,8 +1129,8 @@
    "logistic regression": {
     "random": {
      "mean": 0.967165,
-     "low": 0.955512,
-     "high": 0.978817,
+     "low": 0.950346,
+     "high": 0.983984,
      "folds": 13,
      "each_fold": [
       0.942446,
@@ -1140,8 +1154,8 @@
     },
     "blocks": {
      "mean": 0.948261,
-     "low": 0.929999,
-     "high": 0.966522,
+     "low": 0.921903,
+     "high": 0.974619,
      "folds": 13,
      "each_fold": [
       0.906475,
@@ -1167,8 +1181,8 @@
    "neural network, 32 neurons": {
     "random": {
      "mean": 0.974977,
-     "low": 0.964348,
-     "high": 0.985606,
+     "low": 0.959635,
+     "high": 0.990318,
      "folds": 13,
      "each_fold": [
       0.956835,
@@ -1191,8 +1205,8 @@
     },
     "blocks": {
      "mean": 0.954376,
-     "low": 0.935883,
-     "high": 0.972869,
+     "low": 0.927684,
+     "high": 0.981069,
      "folds": 13,
      "each_fold": [
       0.913669,
@@ -1217,8 +1231,8 @@
    "SVM rbf": {
     "random": {
      "mean": 0.991109,
-     "low": 0.986353,
-     "high": 0.995866,
+     "low": 0.984244,
+     "high": 0.997975,
      "folds": 13,
      "each_fold": [
       0.978417,
@@ -1241,8 +1255,8 @@
     },
     "blocks": {
      "mean": 0.987761,
-     "low": 0.978089,
-     "high": 0.997433,
+     "low": 0.973801,
+     "high": 1.0,
      "folds": 13,
      "each_fold": [
       0.964029,

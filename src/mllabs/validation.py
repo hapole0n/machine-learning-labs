@@ -60,7 +60,7 @@ def corrected_interval(scores: Sequence[float], test_share: float, level: float 
 
 
 def mean_interval(scores: Sequence[float], level: float = 0.95) -> tuple[float, float]:
-    """The usual interval for independent values, for example one score per block of writers."""
+    """The usual interval, as if the values were independent."""
     s = np.asarray(scores, float)
     half = student.ppf(0.5 + level / 2, len(s) - 1) * s.std(ddof=1) / np.sqrt(len(s))
     return float(s.mean() - half), float(s.mean() + half)

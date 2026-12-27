@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE / "style"))
 from wykres import GRAY, NAVY, RED, TEAL, okno, plt
 
 from mllabs import data
-from mllabs.experiments import _arima
+from mllabs.experiments import Arima
 from mllabs.series import last_year_again
 
 ROOT = HERE.parent
@@ -67,7 +67,7 @@ def writers() -> None:
     b.bar(range(1, 14), v, color=TEAL)
     b.axhline(table["SVM rbf"]["random"]["mean"] * 100, color=RED, lw=1.4, ls="--")
     b.set(ylim=(80, 100.5), xticks=range(1, 14), xlabel="block of 138 or 139 digits left out")
-    b.set_title("SVM on each block, red: mean of random folds")
+    b.set_title("SVM per block, red: mean of random folds")
     status = ["1797 digits of 13 people", "the file does not say who wrote a digit, blocks are an approximation"]
     okno(fig, ASSETS / "writers.png", "digits: new pictures or new people", "chart", status=status)
 
@@ -80,8 +80,8 @@ def forecast(start: int = 408) -> None:
         warnings.simplefilter("ignore")
         lines = [
             last_year_again(x[:start], 12),
-            _arima((3, 1, 2))(x[:start], 12),
-            _arima((0, 1, 1), (0, 1, 1, 12))(x[:start], 12),
+            Arima((3, 1, 2))(x[:start], 12),
+            Arima((0, 1, 1), (0, 1, 1, 12))(x[:start], 12),
         ]
     fig, (a, b) = plt.subplots(1, 2, figsize=(11, 3.4), width_ratios=[3, 2])
     year = 1958.25 + np.arange(len(x)) / 12
@@ -98,7 +98,7 @@ def forecast(start: int = 408) -> None:
         b.plot(e, np.full(len(e), i) + np.linspace(-0.16, 0.16, len(e)), "o", color=colour, ms=5, alpha=0.75)
         b.plot([np.mean(e)] * 2, [i - 0.3, i + 0.3], color="black", lw=1.6)
         b.text(np.mean(e), i - 0.34, f"{np.mean(e):.2f}", ha="center", va="bottom", fontsize=9)
-    b.set_yticks(range(3), ["last year\nagain", "ARIMA\nof the lab", "seasonal\nARIMA"])
+    b.set_yticks(range(3), ["last year\nplus growth", "ARIMA\nof the lab", "seasonal\nARIMA"])
     b.set(ylim=(2.5, -0.7), xlim=(0, None), xlabel="error over 12 months, ppm")
     b.set_title("All 17 tests and their mean")
     status = ["CO2 at Mauna Loa, 1958 to 2001", "every forecast uses only the months before it"]
