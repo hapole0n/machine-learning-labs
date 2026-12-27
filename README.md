@@ -11,17 +11,17 @@
 In lab 6 of my machine learning course five nearest neighbours named **45 of 45** test flowers, and 100% went into the answers.
 Here the split is drawn 2000 times. The mean is **96.3%**, and all 45 are right in 15% of the splits.
 
+**The film at the top** is an addition, the labs had no neural network. A network from this package learns ten digits. Its last
+hidden layer has only two neurons, so every test picture has a place on a flat map. The background is the answer of the network,
+the ink is the true digit. None of the 414 pictures was used for training. At the end 362 are right, 87%. With 20 different random
+starts it is 85 to 92%. This start was chosen because its map is easy to read.
+
 This repository goes through labs 2 to 7 in the same way. The algorithms are written in numpy and tested against scikit-learn,
 scipy and statsmodels. The results are measured with repeated folds and intervals, and every number has a command that repeats it.
 
 ![Splits of 150 flowers drawn one after another, the histogram of right answers grows and shows that 45 of 45 is not the usual result](docs/assets/lab6_splits.webp)
 
 *Each split takes 45 flowers for the test (in colour) and trains on the other 105. The red bar counts splits with the result of the lab.*
-
-**The film at the top** is an addition, the labs had no neural network. A network from this package learns ten digits. Its last
-hidden layer has only two neurons, so every test picture has a place on a flat map. The background is the answer of the network,
-the ink is the true digit. None of the 414 pictures was used for training. At the end 362 are right, 87%. With 20 different random
-starts it is 85 to 92%. This start was chosen because its map is easy to read.
 
 ## What each lab says after the second look
 

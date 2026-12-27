@@ -11,6 +11,11 @@
 Na laboratorium 6 z uczenia maszynowego pięciu najbliższych sąsiadów rozpoznało **45 z 45** kwiatów testowych i do odpowiedzi
 trafiło 100%. Tutaj podział jest losowany 2000 razy. Średnia wynosi **96,3%**, a komplet 45 trafień zdarza się w 15% podziałów.
 
+**Film na górze** to dodatek, na laboratoriach nie było sieci neuronowej. Sieć z tego pakietu uczy się dziesięciu cyfr. Jej
+ostatnia warstwa ukryta ma tylko dwa neurony, dlatego każdy obrazek testowy ma swoje miejsce na płaskiej mapie. Kolor tła to
+odpowiedź sieci, kolor cyfry to prawda. Żaden z 414 obrazków nie brał udziału w uczeniu. Na końcu dobrych jest 362, czyli 87%. Dla
+20 różnych losowych startów wychodzi od 85 do 92%. Ten start został wybrany, bo jego mapę łatwo odczytać.
+
 To repozytorium przechodzi tak samo przez laboratoria od 2 do 7. Algorytmy są napisane w numpy i sprawdzone testami względem
 scikit-learn, scipy i statsmodels. Wyniki pochodzą z powtarzanej walidacji krzyżowej i mają przedziały, a każdą liczbę można
 powtórzyć jednym poleceniem.
@@ -18,11 +23,6 @@ powtórzyć jednym poleceniem.
 ![Kolejne losowane podziały 150 kwiatów, histogram trafień rośnie i pokazuje, że 45 z 45 nie jest typowym wynikiem](docs/assets/lab6_splits.webp)
 
 *Każdy podział bierze 45 kwiatów do testu (kolorowe), a uczy się na pozostałych 105. Czerwony słupek liczy podziały z takim wynikiem jak na laboratorium.*
-
-**Film na górze** to dodatek, na laboratoriach nie było sieci neuronowej. Sieć z tego pakietu uczy się dziesięciu cyfr. Jej
-ostatnia warstwa ukryta ma tylko dwa neurony, dlatego każdy obrazek testowy ma swoje miejsce na płaskiej mapie. Kolor tła to
-odpowiedź sieci, kolor cyfry to prawda. Żaden z 414 obrazków nie brał udziału w uczeniu. Na końcu dobrych jest 362, czyli 87%. Dla
-20 różnych losowych startów wychodzi od 85 do 92%. Ten start został wybrany, bo jego mapę łatwo odczytać.
 
 ## Co zostaje z każdego laboratorium
 
