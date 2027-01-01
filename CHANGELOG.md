@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0, 26 December 2026
+## 1.0.0, 1 January 2027
 
 - Package `mllabs`: least squares, ridge, lasso, logistic regression, decision tree, nearest neighbours, support vector machine, k-means, hierarchical clustering, principal components, autocorrelation and a small neural network in numpy.
 - Tests against scikit-learn, scipy and statsmodels.
