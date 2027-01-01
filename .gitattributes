@@ -4,3 +4,4 @@ coursework/** -text
 *.png binary
 *.ttf binary
 *.pdf binary
+*.ipynb linguist-documentation
